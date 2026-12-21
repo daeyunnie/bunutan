@@ -6,13 +6,17 @@ const $ = id => document.getElementById(id);
 const db = getDatabase(initializeApp(firebaseConfig));
 const ids = NAMES.map((_, i) => "p" + i);
 const nameOf = id => NAMES[+id.slice(1)];
-let users = null, draws = null, me = localStorage.getItem("me");
+const test = new URLSearchParams(location.search).has("test");
+const root = test ? "exchange/test" : "exchange";
+const key = test ? "me-test" : "me";
+$("testbar").hidden = !test;
+let users = null, draws = null, me = localStorage.getItem(key);
 
 ids.forEach(id => $("who").add(new Option(nameOf(id), id)));
 
 const fail = () => { $("status").hidden = false; $("status").textContent = "Can't reach the database. Check config.js and your Firebase rules."; };
-onValue(ref(db, "exchange/users"), s => { users = s.val() || {}; render(); }, fail);
-onValue(ref(db, "exchange/draws"), s => { draws = s.val() || {}; render(); }, fail);
+onValue(ref(db, root + "/users"), s => { users = s.val() || {}; render(); }, fail);
+onValue(ref(db, root + "/draws"), s => { draws = s.val() || {}; render(); }, fail);
 
 function render() {
   if (!users || !draws) return;
@@ -40,12 +44,12 @@ $("enter").onclick = async () => {
   const id = $("who").value, pin = $("pin").value, wish = $("wish").value.trim();
   if (!/^\d{4}$/.test(pin)) return alert("Enter a 4-digit PIN.");
   if (!users[id] && !wish) return alert("Write your wishlist first.");
-  const res = await runTransaction(ref(db, "exchange/users/" + id), cur => {
+  const res = await runTransaction(ref(db, root + "/users/" + id), cur => {
     if (cur && cur.pin !== pin) return;          // wrong PIN: stop
     return { pin, wish: wish || cur?.wish || "" };
   });
   if (!res.committed) return alert("Wrong PIN for that name.");
-  me = id; localStorage.setItem("me", id);
+  me = id; localStorage.setItem(key, id);
   $("pin").value = $("wish").value = "";
   render();
 };
@@ -54,7 +58,7 @@ $("enter").onclick = async () => {
 $("draw").onclick = async () => {
   $("draw").disabled = true;
   try {
-    const res = await runTransaction(ref(db, "exchange/draws"), cur => {
+    const res = await runTransaction(ref(db, root + "/draws"), cur => {
       const d = cur || {};
       if (d[me]) return d;
       const taken = new Set(Object.values(d));
@@ -75,6 +79,6 @@ $("draw").onclick = async () => {
 $("close").onclick = () => $("pop").close();
 $("edit").onclick = () => {
   const w = prompt("Your wishlist:", users[me].wish);
-  if (w?.trim()) set(ref(db, `exchange/users/${me}/wish`), w.trim().slice(0, 500));
+  if (w?.trim()) set(ref(db, `${root}/users/${me}/wish`), w.trim().slice(0, 500));
 };
-$("out").onclick = () => { localStorage.removeItem("me"); me = null; render(); };
+$("out").onclick = () => { localStorage.removeItem(key); me = null; render(); };
