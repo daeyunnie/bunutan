@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exchange Gift Bunutan</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<title>Pendulum Exchange Gift</title>
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:#2b1d3a;font:16px/1.55 'Nunito',system-ui,sans-serif;background:linear-gradient(160deg,#ffd9e4,#e6dcff 55%,#cdeeff) fixed}
@@ -67,6 +68,26 @@ dialog strong{color:#a8262c}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 @media (max-width:600px){#hang i{height:calc(var(--l)/2)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.flake{display:none}}
+
+body{color:#eee;background:#101010}
+h1{font:800 clamp(1.8rem,7vw,3rem)/1.2 'Cinzel',serif;letter-spacing:.08em;text-shadow:0 0 18px #fff9;margin-top:0}
+h1::before{content:none}
+h1 span{font:400 .55em/1.6 'Cinzel',serif;letter-spacing:.3em;color:#bbb}
+#logo{display:block;width:min(80vw,340px);margin:-32px auto 8px;transform-origin:50% 0;animation:swing 3.5s ease-in-out infinite alternate;-webkit-mask-image:radial-gradient(closest-side,#000 96%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.card{background:#1c1c1f;border:1px solid #777;box-shadow:0 0 22px #ffffff1f}
+select,input,textarea{background:#0d0d0e;color:#fff;border-color:#555}
+:focus-visible{outline-color:#fff}
+button{background:#eee;color:#111;border-color:#fff;box-shadow:0 0 16px #fff5}
+button:hover{background:#fff}
+.link,.link:hover{background:none;color:#ddd;box-shadow:none}
+#mine{background:#eee;color:#111}
+#list .card::before{background:#ddd;box-shadow:0 0 10px #fff}
+#list .picked{outline-color:#fff;background:#2c2c31;box-shadow:0 0 34px #fff8}
+dialog{background:#141416;color:#eee;border:2px solid #ddd;box-shadow:0 0 60px #fff6}
+dialog strong{color:#fff;text-shadow:0 0 20px #fff}
+dialog::backdrop{background:#000b}
+#testbar{color:#111;background:#ccc}
+#hill,#hang{display:none}
 </style>
 </head>
 <body>
@@ -74,12 +95,13 @@ dialog strong{color:#a8262c}
 <div id="hill"></div>
 <div id="hang"><i style="left:4%;--l:110px;--c:#d9992b"></i><i style="left:13%;--l:60px;--c:#2f7a52"></i><i style="right:13%;--l:80px;--c:#d9992b;animation-delay:-1s"></i><i style="right:4%;--l:130px;--c:#2f7a52;animation-delay:-2s"></i></div>
 <script>
-for(let i=0;i<35;i++){const f=document.createElement("span");f.className="flake";f.textContent="❄";
+for(let i=0;i<35;i++){const f=document.createElement("span");f.className="flake";f.textContent="✦";
 f.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*16}px;opacity:${.4+Math.random()*.6};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;
 document.body.append(f)}
 </script>
 <main>
-<h1>MERRY<span>Christmas</span>EXCHANGE GIFT</h1>
+<img id="logo" src="logo.jpg" alt="Pendulum logo">
+<h1>PENDULUM<span>EXCHANGE GIFT</span></h1>
 <p id="status">Loading…</p>
 
 <section id="join" class="card" hidden>
