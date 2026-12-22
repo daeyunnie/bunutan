@@ -1,5 +1,5 @@
 // 1) Palitan ng totoong mga pangalan. Huwag nang baguhin kapag may nakabunot na.
-export const NAMES = ["Deyniel", "Koen", "Junald", "Dwight", "Andro", "Jeric", "Erick", "Joema", "Mj"];
+export const NAMES = ["Deyniel", "Koen", "Junald", "Dwight", "Andro", "Jeric", "Erick", "Joema", "Mj", "Julius", "Bernard", "Oscar"];
 
 // 2) I-paste ang config mula sa Firebase console (Project settings > Your apps > Web).
 export const firebaseConfig = {
